@@ -1,0 +1,16 @@
+{
+  "name": "usb-health-toolkit",
+  "version": "0.1.0",
+  "description": "Dashboard and GUI for USB / memory card repair, recovery and testing tools",
+  "main": "main.js",
+  "license": "GPL-3.0-or-later",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win --publish never" },
+  "devDependencies": { "electron": "^31.0.0", "electron-builder": "^24.13.3" },
+  "build": {
+    "appId": "com.mns.usbhealth.desktop",
+    "productName": "USB Health Toolkit",
+    "files": ["main.js", "preload.js", "tools.js", "renderer/**/*"],
+    "extraResources": [{ "from": "scripts", "to": "scripts" }],
+    "win": { "target": ["nsis", "portable"], "requestedExecutionLevel": "requireAdministrator" }
+  }
+}
